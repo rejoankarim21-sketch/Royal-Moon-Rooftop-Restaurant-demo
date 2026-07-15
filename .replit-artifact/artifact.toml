@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Royal Moon Rooftop Restaurant"
+version = "1.0.0"
+id = "artifacts/royal-moon"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19943
+
+[services.development]
+run = "pnpm --filter @workspace/royal-moon run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/royal-moon", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/royal-moon/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19943"
+BASE_PATH = "/"
